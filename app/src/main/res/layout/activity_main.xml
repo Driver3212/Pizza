@@ -1,63 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <EditText
-        android:id="@+id/editText1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Первое число"
-        android:inputType="numberDecimal|numberSigned" />
-
-    <EditText
-        android:id="@+id/editText2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Второе число"
-        android:inputType="numberDecimal|numberSigned" />
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Калькулятор пиццы"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rb25"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="25 см +0" />
+
+            <RadioButton
+                android:id="@+id/rb30"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="30 см +100" />
+
+            <RadioButton
+                android:id="@+id/rb35"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="35 см +200" />
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/cbCheese"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="сыр +50" />
+
+        <CheckBox
+            android:id="@+id/cbPepperoni"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="пепперони +80" />
+
+        <CheckBox
+            android:id="@+id/cbMushrooms"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="грибы +60" />
+
+        <CheckBox
+            android:id="@+id/cbOlives"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="оливки +40" />
+
+        <CheckBox
+            android:id="@+id/cbBacon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="бекон +90" />
+
+        <ToggleButton
+            android:id="@+id/toggleUrgent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textOff="Срочно: нет"
+            android:textOn="Срочно: да, +150 к одной пицце"
+            android:checked="false" />
+
+        <EditText
+            android:id="@+id/etQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Количество (1-10)"
+            android:inputType="number" />
 
         <Button
-            android:id="@+id/btPlus"
-            android:layout_width="0dp"
+            android:id="@+id/btnCalc"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="+" />
+            android:text="Рассчитать" />
 
         <Button
-            android:id="@+id/btMinus"
-            android:layout_width="0dp"
+            android:id="@+id/btnReset"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="-" />
+            android:text="Сбросить" />
 
-        <Button
-            android:id="@+id/btMul"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/tvTotal"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="*" />
+            android:layout_marginTop="12dp"
+            android:text="Итог: "
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btDiv"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/tvDetails"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="/" />
+            android:layout_marginTop="8dp"
+            android:textSize="16sp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvResult"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Результат"
-        android:textSize="24sp" />
-</LinearLayout>
+</ScrollView>
